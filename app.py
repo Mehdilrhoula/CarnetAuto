@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 from garage import Garage, speed
+from reserve import Reserve
 
 
 def money(cents):
@@ -83,6 +84,7 @@ class Window(QWidget):
         root.setSpacing(17)
         header = row(label("CarnetAuto", "brand"), label("DÉMO   /   Véhicule fictif" if preview else "Mon véhicule"))
         header.addStretch()
+        header.addWidget(button("Budget entretien", self.budget))
         header.addWidget(button("Historique", self.history))
         header.addWidget(button("+ Relevé", lambda: self.record(False)))
         header.addWidget(button("+ Entretien", lambda: self.record(True), "primary"))
@@ -181,6 +183,10 @@ class Window(QWidget):
                 break
             except (ValueError, sqlite3.Error) as error:
                 QMessageBox.warning(self, "Enregistrement", str(error))
+
+    def budget(self):
+        alerts = self.garage.alerts(self.trip.date().toPython(), self.extra.value())
+        Reserve(alerts, self).exec()
 
     def history(self):
         dialog = QDialog(self)

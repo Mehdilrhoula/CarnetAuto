@@ -24,3 +24,11 @@ La pente médiane de Theil–Sen sur les 30 derniers relevés estime le rythme h
 Inspiration [LubeLogger #1526](https://github.com/hargata/lubelog/issues/1526).
 
 ![Simulation](demo.png)
+
+## Budget entretien
+
+Saisir une réserve et un versement mensuel dans « Budget entretien ». Chaque échéance utilise le dernier coût saisi et tient compte du trajet sélectionné. Les opérations échues ou prévues ce mois-ci déterminent le complément immédiat. Pour chaque mois suivant, le calcul divise le besoin cumulé restant par le nombre de versements possibles et retient le maximum arrondi au centime supérieur. Les versements précèdent les dépenses le premier du mois.
+
+La simulation temporaire exclut les répétitions d’entretien, pannes, hausses de prix et frais inconnus. Le tableau affiche votre scénario avant tout complément conseillé.
+
+![Exemple de provision](reserve.png)

@@ -32,3 +32,27 @@ class WindowTests(unittest.TestCase):
         window.refresh()
         self.assertNotIn("à actualiser", window.overview.text())
         window.close()
+
+    def test_reserve(self):
+        from reserve import schedule
+        from garage import Alert
+        today = date(2026, 12, 31)
+
+        def bill(day, cents):
+            return Alert("Test", 0, day, day, day, "", cents)
+
+        alerts = [bill(date(2027, 2, 1), 201), bill(today, 150), bill(date(2027, 1, 1), 50)]
+        rows, now, monthly = schedule(alerts, today, 100, 100)
+        self.assertEqual((now, monthly), (50, 126))
+        self.assertEqual([x[1] for x in rows], [-50, 0, -101])
+        covered = schedule(alerts, today, 100+now, monthly)[0]
+        self.assertTrue(all(balance >= 0 for _, balance in covered))
+
+    def test_budget_preview(self):
+        from reserve import Reserve
+        alerts = demo().alerts(date.today()+timedelta(days=10), 1300)
+        dialog = Reserve(alerts)
+        self.assertIn("déficit", dialog.note.text())
+        dialog.initial.setValue(1000)
+        self.assertIn("couvertes", dialog.note.text())
+        dialog.close()
