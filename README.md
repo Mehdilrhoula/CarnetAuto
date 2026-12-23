@@ -32,3 +32,11 @@ Saisir une réserve et un versement mensuel dans « Budget entretien ». Chaque 
 La simulation temporaire exclut les répétitions d’entretien, pannes, hausses de prix et frais inconnus. Le tableau affiche votre scénario avant tout complément conseillé.
 
 ![Exemple de provision](reserve.png)
+
+## Préparer une visite
+
+La date proposée reprend celle du trajet simulé. Le garage doit confirmer les intervalles réels. Choisir la date envisagée et un horizon de zéro à quatre-vingt-dix jours. Inclure les opérations proches permet d’estimer la dépense avancée, sans modifier l’historique ni promettre une économie. Une échéance antérieure à la visite déclenche une alerte.
+
+Ollama peut reformuler une demande générique sur 127.0.0.1:11434 avec qwen2.5:1.5b. Le programme ne transmet ni relevés ni coûts. Relire le brouillon. Aucun contact avec un garage. Connecteur testé sur serveur simulé.
+
+![Préparer la visite](visite.png)

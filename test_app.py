@@ -56,3 +56,22 @@ class WindowTests(unittest.TestCase):
         dialog.initial.setValue(1000)
         self.assertIn("couvertes", dialog.note.text())
         dialog.close()
+
+    def test_grouped_costs(self):
+        from workshop import prepare
+        trip = date.today() + timedelta(days=10)
+        alerts = demo().alerts(trip, 1300)
+        self.assertEqual(prepare(alerts, trip, 45, False)[1:], (20900, 0, 1))
+        self.assertEqual(prepare(alerts, trip, 45, True)[1:], (25800, 4900, 1))
+        self.assertEqual(prepare(alerts, trip, 0, True)[1:], (20900, 0, 0))
+
+    def test_visit_warning(self):
+        from workshop import Workshop
+        trip = date.today() + timedelta(days=10)
+        dialog = Workshop(demo().alerts(trip, 1300), trip)
+        dialog.include.click()
+        self.assertIn("258,00", dialog.summary.text())
+        dialog.visit.setDate(dialog.visit.date().addDays(1))
+        self.assertIn("sans attendre", dialog.warning.text())
+        self.assertIn("plus tôt", dialog.writer.output.toPlainText())
+        dialog.close()

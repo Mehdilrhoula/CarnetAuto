@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 from garage import Garage, speed
 from reserve import Reserve
+from workshop import Workshop
 
 
 def money(cents):
@@ -91,7 +92,8 @@ class Window(QWidget):
         root.addLayout(header)
         self.overview = label("", "overview")
         root.addWidget(self.overview)
-        root.addWidget(label("Un trajet prévu change-t-il mes échéances ?", "title"))
+        root.addLayout(row(label("Un trajet prévu change-t-il mes échéances ?", "title"),
+                           button("Préparer la visite", self.workshop, "visit")))
         self.trip = calendar(date.today()+timedelta(days=10))
         self.trip.setMinimumDate(QDate.currentDate())
         self.extra = counter(1300 if preview else 0)
@@ -183,6 +185,10 @@ class Window(QWidget):
                 break
             except (ValueError, sqlite3.Error) as error:
                 QMessageBox.warning(self, "Enregistrement", str(error))
+
+    def workshop(self):
+        trip = self.trip.date().toPython()
+        Workshop(self.garage.alerts(trip, self.extra.value()), trip, self).exec()
 
     def budget(self):
         alerts = self.garage.alerts(self.trip.date().toPython(), self.extra.value())

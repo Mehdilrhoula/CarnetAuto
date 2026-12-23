@@ -11,3 +11,7 @@ QPushButton:hover { border-color: #e85a16; }
 QTableWidget { background: white; border: 0; gridline-color: #e4e9ef; selection-background-color: #fff1dd; selection-color: #56330e; }
 QHeaderView::section { border: none; background: #dfe6f0; padding: 13px 10px; font-weight: bold; }
 QTableWidget::item { padding: 6px; }
+Workshop { background: #f2f4f7; }
+Workshop QPlainTextEdit { background: white; border: 1px solid #dfe6f0; border-radius: 12px; padding: 14px; }
+#visit { background: #d7edeb; color: #15574e; }
+QTableWidget::item:hover { background: #f6f9ff; }
