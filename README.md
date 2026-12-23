@@ -1,4 +1,20 @@
-# CarnetAuto
+# CarnetAuto — Préparer une visite au garage
+
+Le trajet fictif avance deux opérations. Regrouper le filtre habitacle demande 49 € de plus au moment de la visite.
+
+**Python 3.12 · PySide6 · 13 tests sous Linux** · [Démonstration vidéo](docs/demo.mp4)
+
+![Préparer une visite au garage](visite.png)
+
+## Architecture et arbitrages
+
+La pente médiane de Theil–Sen estime le kilométrage journalier. Le calcul retient le premier seuil atteint, en temps ou en distance, et simule les provisions nécessaires.
+
+[`app.py`](app.py) · [`garage.py`](garage.py) · [`local_writer.py`](local_writer.py) · [`reserve.py`](reserve.py) · [`workshop.py`](workshop.py)
+
+Un seul véhicule. Les intervalles viennent de l’utilisateur et les coûts des dernières interventions. Aucun diagnostic mécanique.
+
+## Guide pratique
 
 Avant un départ, comparez les échéances d’entretien avec et sans kilomètres supplémentaires.
 
